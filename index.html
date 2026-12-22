@@ -57,7 +57,7 @@
     .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     .flip-back { transform: rotateY(180deg); }
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    .active-line { background: #FEF2F2; border-color: #E14D43 !important; transform: scale(1.01); }
+    .active-line { background: #FEF2F2; border-color: #E14D43 !important; }
     .heat-0 { background: #F3EFE9; }
     .heat-1 { background: #CCFBF1; }
     .heat-2 { background: #5EEAD4; }
@@ -92,7 +92,7 @@
         </div>
       </div>
       <button onclick="openModal('settingsModal')" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-sm font-semibold text-ink transition">
-        <span>⚙️</span> Cài đặt AI & Đồng bộ
+        <span>⚙️</span> Cài đặt AI (Free)
       </button>
     </div>
   </aside>
@@ -154,9 +154,9 @@
               <span>✨</span> Chào buổi học mới!
             </div>
             <h2 class="text-2xl lg:text-3xl font-extrabold leading-snug">Chinh phục tiếng Trung tự nhiên mỗi ngày cùng AI</h2>
-            <p class="text-white/90 text-sm lg:text-base">Giao tiếp thực tế, chấm phát âm thanh điệu, nghe dịch phản xạ, học qua phim hài & diễn giả TED.</p>
+            <p class="text-white/90 text-sm lg:text-base">Hỗ trợ nhiều mô hình AI miễn phí (Gemini, Groq, OpenRouter), xem video thật kèm phụ đề song ngữ.</p>
             <div class="pt-2 flex flex-wrap gap-2.5">
-              <button onclick="switchTab('roadmap')" class="px-5 py-2.5 rounded-xl bg-white text-coral font-bold text-sm shadow hover:bg-cream transition">🎯 Xem lộ trình hôm nay</button>
+              <button onclick="switchTab('media')" class="px-5 py-2.5 rounded-xl bg-white text-coral font-bold text-sm shadow hover:bg-cream transition">🎬 Học qua Video</button>
               <button onclick="switchTab('tutor')" class="px-5 py-2.5 rounded-xl bg-black/20 text-white font-bold text-sm border border-white/30 hover:bg-black/30 transition">💬 Chat Gia sư AI</button>
             </div>
           </div>
@@ -196,7 +196,7 @@
             <button onclick="setTutorTopic('Thương mại & Nhập hàng Taobao')" class="topic-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-ink hover:bg-stone-200">Nhập hàng / Thương mại</button>
             <button onclick="setTutorTopic('Du lịch & Nhà hàng')" class="topic-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-ink hover:bg-stone-200">Du lịch</button>
           </div>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-jade" id="tutorEngineBadge">Engine: Demo / Offline</span>
+          <button onclick="openModal('settingsModal')" class="text-xs font-semibold px-3 py-1 rounded-full bg-teal-50 text-jade hover:bg-teal-100 transition" id="tutorEngineBadge">Engine: Tích hợp sẵn ⚙️</button>
         </div>
 
         <div class="card flex flex-col h-[520px] overflow-hidden">
@@ -221,7 +221,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-bold text-lg">Luyện Phát Âm & Chấm Thanh Điệu</h3>
-              <p class="text-xs text-muted">Hỗ trợ Web Speech (zh-CN) trực tiếp và tùy chọn Azure AI Speech trong Cài đặt.</p>
+              <p class="text-xs text-muted">Hỗ trợ Web Speech (zh-CN) trực tiếp trên trình duyệt.</p>
             </div>
             <button onclick="nextPronounceSentence()" class="px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold">🔀 Câu khác</button>
           </div>
@@ -272,7 +272,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-bold text-lg">Nghe Hội Thoại & Dịch Lại (Audio-First)</h3>
-              <p class="text-xs text-muted">Nghe không nhìn chữ, gõ bản dịch tiếng Việt để AI chấm điểm chi tiết.</p>
+              <p class="text-xs text-muted">Nghe không nhìn chữ, gõ bản dịch tiếng Việt để chấm điểm.</p>
             </div>
             <div class="flex gap-2">
               <select id="listenSelect" onchange="loadListenItem(this.value)" class="rounded-xl border border-borderWarm px-3 py-1.5 text-xs font-semibold bg-white"></select>
@@ -310,74 +310,78 @@
         </div>
       </section>
 
-      <!-- 5. HOẠT HÌNH HÀI -->
-      <section id="tab-cartoon" class="tab-view hidden space-y-4">
+      <!-- 5. MEDIA & VIDEO (GỘP HOẠT HÌNH + PHIM + TED) -->
+      <section id="tab-media" class="tab-view hidden space-y-4">
         <div class="card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold text-lg">Học qua Hoạt Hình Hài Hước</h3>
-              <p class="text-xs text-muted">Phát tự động cả tập, chạm từng câu để nghe hoặc luyện Shadowing.</p>
+              <h3 class="font-bold text-lg">🎬 Học qua Video (Hoạt hình • Phim • TED)</h3>
+              <p class="text-xs text-muted">Xem hình thật qua YouTube hoặc tải file video từ máy, kèm phụ đề song ngữ tương tác.</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <select id="cartoonSelect" onchange="renderCartoon(this.value)" class="rounded-xl border border-borderWarm px-3 py-1.5 text-xs font-bold bg-white"></select>
-              <button onclick="playCartoonEpisode()" class="px-4 py-1.5 rounded-xl bg-coral text-white text-xs font-bold">▶️ Phát cả tập</button>
+            <div class="flex flex-wrap gap-1.5 bg-stone-100 p-1 rounded-xl">
+              <button onclick="filterMedia('all', this)" class="media-filter px-3 py-1 rounded-lg text-xs font-bold bg-white shadow-sm text-ink">Tất cả</button>
+              <button onclick="filterMedia('cartoon', this)" class="media-filter px-3 py-1 rounded-lg text-xs font-bold text-muted">🧸 Hoạt hình</button>
+              <button onclick="filterMedia('movie', this)" class="media-filter px-3 py-1 rounded-lg text-xs font-bold text-muted">🍿 Phim</button>
+              <button onclick="filterMedia('ted', this)" class="media-filter px-3 py-1 rounded-lg text-xs font-bold text-muted">🎤 TED</button>
             </div>
           </div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <label class="flex items-center gap-1.5 bg-cream px-3 py-1.5 rounded-full border border-borderWarm cursor-pointer font-medium">
-              <input type="checkbox" id="cShowPy" checked onchange="renderCartoon()" /> Pinyin
+
+          <!-- Tự mở YouTube hoặc video cá nhân -->
+          <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm flex flex-col sm:flex-row gap-2">
+            <input id="customYtUrl" type="text" placeholder="Dán link YouTube tiếng Trung bất kỳ để xem ngay trong app..." class="flex-1 rounded-xl border border-borderWarm px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-coral/40" />
+            <button onclick="loadCustomYouTube()" class="px-4 py-2 rounded-xl bg-coral text-white text-xs font-bold shrink-0">▶️ Mở video</button>
+            <label class="px-4 py-2 rounded-xl bg-white border border-borderWarm text-ink text-xs font-bold cursor-pointer text-center shrink-0">
+              📂 Chọn file .mp4
+              <input type="file" accept="video/*" class="hidden" onchange="loadLocalMediaVideo(event)" />
             </label>
-            <label class="flex items-center gap-1.5 bg-cream px-3 py-1.5 rounded-full border border-borderWarm cursor-pointer font-medium">
-              <input type="checkbox" id="cShowVi" checked onchange="renderCartoon()" /> Nghĩa Việt
-            </label>
-          </div>
-          <div id="cartoonList" class="space-y-3"></div>
-        </div>
-      </section>
-
-      <!-- 6. VIDEO PHIM & DIỄN GIẢ TED -->
-      <section id="tab-ted" class="tab-view hidden space-y-4">
-        <div class="card p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="font-bold text-lg">Học qua Video Phim & Diễn giả TED</h3>
-              <p class="text-xs text-muted">Phụ đề song ngữ tương tác, lặp lại câu (Loop), lưu từ vựng vào SRS & Shadowing.</p>
-            </div>
-            <div class="flex gap-1.5 bg-stone-100 p-1 rounded-xl">
-              <button onclick="filterTed('all')" class="ted-filter px-3 py-1 rounded-lg text-xs font-bold bg-white shadow-sm">Tất cả</button>
-              <button onclick="filterTed('movie')" class="ted-filter px-3 py-1 rounded-lg text-xs font-bold text-muted">🎬 Phim</button>
-              <button onclick="filterTed('ted')" class="ted-filter px-3 py-1 rounded-lg text-xs font-bold text-muted">🎤 TED</button>
-            </div>
           </div>
 
-          <div id="tedCards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          <!-- Danh sách bài học -->
+          <div id="mediaCards" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-          <div id="tedPlayer" class="border border-borderWarm rounded-2xl p-4 bg-cream/60 space-y-3">
+          <!-- Trình phát hình thật + Phụ đề -->
+          <div class="border border-borderWarm rounded-2xl p-4 bg-cream/60 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span id="tedBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-coral text-white"></span>
-                <h4 id="tedTitle" class="font-bold text-base mt-1"></h4>
+                <span id="mediaBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-coral text-white">TED Talk</span>
+                <h4 id="mediaTitle" class="font-bold text-base mt-1"></h4>
               </div>
               <div class="flex items-center gap-2">
-                <select id="tedSpeed" class="rounded-xl border border-borderWarm px-2 py-1 text-xs font-semibold bg-white">
+                <select id="mediaSpeed" class="rounded-xl border border-borderWarm px-2 py-1 text-xs font-semibold bg-white">
                   <option value="0.75">0.75x</option>
                   <option value="1" selected>1.0x</option>
                   <option value="1.25">1.25x</option>
                 </select>
-                <button onclick="playTedAll()" class="px-3.5 py-1.5 rounded-xl bg-jade text-white text-xs font-bold">▶️ Phát hết</button>
+                <button onclick="playMediaTranscriptAll()" class="px-3.5 py-1.5 rounded-xl bg-jade text-white text-xs font-bold">🔊 Đọc phụ đề</button>
               </div>
             </div>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <label class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-borderWarm cursor-pointer"><input type="checkbox" id="tShowZh" checked onchange="renderTedLines()" /> Chữ Hán</label>
-              <label class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-borderWarm cursor-pointer"><input type="checkbox" id="tShowPy" checked onchange="renderTedLines()" /> Pinyin</label>
-              <label class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-borderWarm cursor-pointer"><input type="checkbox" id="tShowVi" checked onchange="renderTedLines()" /> Nghĩa Việt</label>
+
+            <!-- Khung Video (iframe YouTube hoặc local video) -->
+            <div class="w-full rounded-2xl overflow-hidden bg-black aspect-video relative shadow-inner">
+              <iframe id="mediaIframe" class="w-full h-full hidden" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <video id="mediaLocalVideo" controls playsinline class="w-full h-full hidden"></video>
+              <div id="mediaPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-white/90 p-6 text-center bg-gradient-to-br from-stone-800 to-stone-900">
+                <div class="text-4xl mb-2">📺</div>
+                <p class="font-bold text-sm" id="mediaPlaceholderTitle">Bấm nút bên dưới để xem video trên YouTube</p>
+                <p class="text-xs text-white/70 mt-1 max-w-md">Hoặc dán link YouTube / chọn file .mp4 của bạn ở thanh phía trên để xem trực tiếp trong khung này.</p>
+                <div class="flex flex-wrap gap-2 mt-4 justify-center">
+                  <a id="mediaYtSearchBtn" href="#" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-coral text-white text-xs font-bold hover:bg-coralDark transition">🔎 Tìm video trên YouTube</a>
+                  <button onclick="playMediaTranscriptAll()" class="px-4 py-2 rounded-xl bg-white/15 border border-white/30 text-white text-xs font-bold hover:bg-white/25 transition">🎧 Nghe hội thoại mẫu</button>
+                </div>
+              </div>
             </div>
-            <div id="tedLines" class="space-y-2.5"></div>
+
+            <div class="flex flex-wrap gap-2 text-xs">
+              <label class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-borderWarm cursor-pointer"><input type="checkbox" id="mShowZh" checked onchange="renderMediaLines()" /> Chữ Hán</label>
+              <label class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-borderWarm cursor-pointer"><input type="checkbox" id="mShowPy" checked onchange="renderMediaLines()" /> Pinyin</label>
+              <label class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-borderWarm cursor-pointer"><input type="checkbox" id="mShowVi" checked onchange="renderMediaLines()" /> Nghĩa Việt</label>
+            </div>
+            <div id="mediaLines" class="space-y-2.5"></div>
           </div>
         </div>
       </section>
 
-      <!-- 7. DỊCH NHANH & CHUYÊN NGÀNH -->
+      <!-- 6. DỊCH NHANH & CHUYÊN NGÀNH -->
       <section id="tab-translate" class="tab-view hidden space-y-4">
         <div class="card p-5 space-y-4">
           <div class="flex items-center justify-between">
@@ -414,7 +418,7 @@
         </div>
       </section>
 
-      <!-- 8. DỊCH ẢNH, CAMERA & VIDEO -->
+      <!-- 7. DỊCH ẢNH, CAMERA & VIDEO -->
       <section id="tab-vision" class="tab-view hidden space-y-4">
         <div class="card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -463,7 +467,7 @@
         </div>
       </section>
 
-      <!-- 9. FLASHCARD SRS -->
+      <!-- 8. FLASHCARD SRS -->
       <section id="tab-srs" class="tab-view hidden space-y-4">
         <div class="card p-5 max-w-xl mx-auto space-y-4">
           <div class="flex items-center justify-between">
@@ -498,7 +502,7 @@
         </div>
       </section>
 
-      <!-- 10. LỘ TRÌNH & NHẮC LỊCH -->
+      <!-- 9. LỘ TRÌNH & NHẮC LỊCH -->
       <section id="tab-roadmap" class="tab-view hidden space-y-4">
         <div class="grid lg:grid-cols-3 gap-4">
           <div class="card p-5 space-y-3">
@@ -569,7 +573,7 @@
         </div>
       </section>
 
-      <!-- 11. BÁO CÁO KẾT QUẢ -->
+      <!-- 10. BÁO CÁO KẾT QUẢ -->
       <section id="tab-report" class="tab-view hidden space-y-4">
         <div class="card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -629,35 +633,74 @@
     </nav>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- Settings Modal (Hỗ trợ đầy đủ AI miễn phí) -->
   <div id="settingsModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg">⚙️ Cài đặt AI & Đồng bộ</h3>
+        <h3 class="font-bold text-lg">⚙️ Cài đặt AI (Hỗ trợ bản Free)</h3>
         <button onclick="closeModal('settingsModal')" class="text-muted hover:text-ink text-xl font-bold">✕</button>
       </div>
       <div class="space-y-3 text-sm">
         <div>
-          <label class="text-xs font-bold text-muted">Engine Gia sư AI</label>
-          <select id="cfgEngine" class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2 bg-white">
-            <option value="demo">Tích hợp sẵn (Chạy ngay không cần Key)</option>
-            <option value="openai">OpenAI API (GPT-4o-mini)</option>
+          <label class="text-xs font-bold text-muted">Chọn nền tảng AI</label>
+          <select id="cfgEngine" onchange="toggleProviderFields()" class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2 bg-white font-medium">
+            <option value="demo">Tích hợp sẵn (Chạy ngay, không cần Key)</option>
+            <option value="gemini">Google Gemini API (MIỄN PHÍ - Khuyên dùng)</option>
+            <option value="groq">Groq API (MIỄN PHÍ - Rất nhanh)</option>
+            <option value="openrouter">OpenRouter (MIỄN PHÍ - Các model :free)</option>
+            <option value="openai">OpenAI API (Trả phí)</option>
           </select>
         </div>
-        <div>
-          <label class="text-xs font-bold text-muted">OpenAI API Key (Tùy chọn)</label>
-          <input id="cfgOpenAIKey" type="password" placeholder="sk-..." class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2" />
-        </div>
-        <div class="grid grid-cols-2 gap-2">
+
+        <div id="boxGemini" class="hidden p-3.5 rounded-2xl bg-teal-50/60 border border-teal-100 space-y-2.5">
+          <div class="text-xs text-jade font-semibold">Lấy key miễn phí tại: <a href="https://aistudio.google.com" target="_blank" class="underline">aistudio.google.com</a> (không cần thẻ).</div>
           <div>
-            <label class="text-xs font-bold text-muted">Azure Speech Key</label>
-            <input id="cfgAzureKey" type="password" placeholder="Tùy chọn" class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2" />
+            <label class="text-xs font-bold text-muted">Model Gemini Free</label>
+            <select id="cfgGeminiModel" class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2 bg-white text-xs">
+              <option value="gemini-3.8-flash">Gemini 3.8 Flash (Mặc định khuyên dùng)</option>
+              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Mới nhất trên Free tier)</option>
+              <option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Nhanh, nhẹ)</option>
+              <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite</option>
+              <option value="gemma-4-31b-it">Gemma 4 31B (Miễn phí hoàn toàn)</option>
+            </select>
           </div>
           <div>
-            <label class="text-xs font-bold text-muted">Azure Region</label>
-            <input id="cfgAzureRegion" type="text" placeholder="eastasia" class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2" />
+            <label class="text-xs font-bold text-muted">Gemini API Key</label>
+            <input id="cfgGeminiKey" type="password" placeholder="AIza..." class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2 bg-white" />
           </div>
         </div>
+
+        <div id="boxGroq" class="hidden p-3.5 rounded-2xl bg-orange-50/60 border border-orange-100 space-y-2.5">
+          <div class="text-xs text-orange-700 font-semibold">Lấy key miễn phí tại: <a href="https://console.groq.com" target="_blank" class="underline">console.groq.com</a>.</div>
+          <div>
+            <label class="text-xs font-bold text-muted">Model Groq (Llama 4 / Qwen3)</label>
+            <input id="cfgGroqModel" type="text" value="llama-4-scout-17b-16e-instruct" placeholder="Nhập model ID trong Groq Console" class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-muted">Groq API Key</label>
+            <input id="cfgGroqKey" type="password" placeholder="gsk_..." class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2 bg-white" />
+          </div>
+        </div>
+
+        <div id="boxOpenRouter" class="hidden p-3.5 rounded-2xl bg-blue-50/60 border border-blue-100 space-y-2.5">
+          <div class="text-xs text-blue-700 font-semibold">Lấy key miễn phí tại: <a href="https://openrouter.ai" target="_blank" class="underline">openrouter.ai</a>.</div>
+          <div>
+            <label class="text-xs font-bold text-muted">Model Slug (:free)</label>
+            <input id="cfgORModel" type="text" value="openrouter/free" placeholder="VD: openrouter/free hoặc tên model :free" class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-muted">OpenRouter API Key</label>
+            <input id="cfgORKey" type="password" placeholder="sk-or-..." class="w-full mt-1 rounded-xl border border-borderWarm px-3 py-2 bg-white" />
+          </div>
+        </div>
+
+        <div id="boxOpenAI" class="hidden p-3.5 rounded-2xl bg-stone-50 border border-borderWarm space-y-2">
+          <label class="text-xs font-bold text-muted">OpenAI API Key</label>
+          <input id="cfgOpenAIKey" type="password" placeholder="sk-..." class="w-full rounded-xl border border-borderWarm px-3 py-2 bg-white" />
+        </div>
+
+        <p class="text-[11px] text-muted">🔒 Mọi API Key chỉ lưu cục bộ trong trình duyệt của bạn, không gửi lên GitHub.</p>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeModal('settingsModal')" class="px-4 py-2 rounded-xl bg-stone-100 text-xs font-bold">Đóng</button>
@@ -688,10 +731,15 @@
   </div>
 
   <script>
-    const STORE_KEY = 'han_ngu_ai_pro_v2';
+    const STORE_KEY = 'han_ngu_ai_pro_v3';
     const defaultState = {
       xp: 0, todayXP: 0, streak: 1, lastDate: new Date().toISOString().slice(0, 10),
-      fontScale: 1, engine: 'demo', openaiKey: '', azureKey: '', azureRegion: '',
+      fontScale: 1,
+      engine: 'demo',
+      geminiKey: '', geminiModel: 'gemini-3.8-flash',
+      groqKey: '', groqModel: 'llama-4-scout-17b-16e-instruct',
+      orKey: '', orModel: 'openrouter/free',
+      openaiKey: '',
       learnedWords: [], roadmap: [], roadmapGoal: 'Giao tiếp tự nhiên', roadmapMins: 30,
       reminder: { time: '20:00', days: ['T2','T3','T4','T5','T6'], active: false }, historyXP: {},
     };
@@ -710,8 +758,7 @@
       { id: 'tutor', icon: '💬', label: 'Gia sư AI', desc: 'Chat, sửa ngữ pháp 24/7' },
       { id: 'pronounce', icon: '🎙️', label: 'Phát âm', desc: 'Chấm thanh điệu & trôi chảy' },
       { id: 'listen', icon: '🎧', label: 'Nghe & Dịch', desc: 'Audio-first, chấm điểm dịch' },
-      { id: 'cartoon', icon: '🎬', label: 'Hoạt hình', desc: 'Học qua truyện cười ngắn' },
-      { id: 'ted', icon: '🎤', label: 'Phim & TED', desc: 'Phụ đề song ngữ & Loop' },
+      { id: 'media', icon: '🎬', label: 'Media & Video', desc: 'Hoạt hình, Phim & TED chung 1 chỗ' },
       { id: 'translate', icon: '🌐', label: 'Dịch & Ngành', desc: 'Việt↔Trung & Chuyên ngành' },
       { id: 'vision', icon: '📸', label: 'Ảnh & Video', desc: 'Quét camera & phụ đề' },
       { id: 'srs', icon: '🃏', label: 'Flashcard', desc: 'Ôn tập ngắt quãng SRS' },
@@ -733,30 +780,44 @@
       { title: 'Hỏi giao hàng Taobao', level: 'HSK 3 • Thương mại', zh: '请问这批货什么时候可以发货？包装要防水。', py: 'Qǐngwèn zhè pī huò shénme shíhou kěyǐ fāhuò? Bāozhuāng yào fángshuǐ.', vi: 'Xin hỏi lô hàng này khi nào có thể gửi đi? Đóng gói cần chống nước.', keywords: ['lô hàng', 'khi nào', 'gửi hàng', 'đóng gói', 'chống nước'], note: '发货 (fāhuò): gửi hàng; 防水: chống nước.' }
     ];
 
-    const CARTOONS = [
-      { title: 'Tập 1: Đi gọi món nhầm', lines: [
-        { sp: '👦 Minh', zh: '服务员，我要一杯“没有冰”的可乐。', py: 'Fúwùyuán, wǒ yào yì bēi “méiyǒu bīng” de kělè.', vi: 'Phục vụ ơi, cho tôi một ly coca “không đá”.' },
-        { sp: '💁 Phục vụ', zh: '好的！那我给您加两块“温热”的冰？', py: 'Hǎo de! Nà wǒ gěi nín jiā liǎng kuài “wēnrè” de bīng?', vi: 'Vâng! Vậy em cho anh thêm 2 viên đá “ấm” nhé?' },
-        { sp: '👦 Minh', zh: '……哈哈，那冰块不就变成水了吗！', py: '……Hāhā, nà bīngkuài bú jiù biànchéng shuǐ le ma!', vi: '…Haha, thế đá chẳng phải biến thành nước rồi sao!' }
-      ]},
-      { title: 'Tập 2: Mặc cả siêu đỉnh', lines: [
-        { sp: '👩 Lan', zh: '老板，这个杯子卖五十块太贵了！', py: 'Lǎobǎn, zhège bēizi mài wǔshí kuài tài guì le!', vi: 'Ông chủ, cái cốc này bán 50 tệ đắt quá!' },
-        { sp: '🧔 Chủ quán', zh: '美女，这是进口的，最低四十五！', py: 'Měinǚ, zhè shì jìnkǒu de, zuìdī sìshíwǔ!', vi: 'Người đẹp ơi, đây là hàng nhập khẩu, thấp nhất 45 tệ!' },
-        { sp: '👩 Lan', zh: '那我买两个，你送我三个行不行？', py: 'Nà wǒ mǎi liǎng gè, nǐ sòng wǒ sān gè xíng bu xíng?', vi: 'Vậy em mua 2 cái, anh tặng em 3 cái được không?' }
-      ]}
+    // GỘP CHUNG HOẠT HÌNH + PHIM + TED
+    const MEDIA_ITEMS = [
+      {
+        id: 'c1', type: 'cartoon', badge: '🧸 Hoạt hình', title: 'Đi gọi món nhầm (Hài ngắn)',
+        ytQuery: '学中文 搞笑 动画 点菜',
+        lines: [
+          { sp: '👦 Minh', zh: '服务员，我要一杯“没有冰”的可乐。', py: 'Fúwùyuán, wǒ yào yì bēi “méiyǒu bīng” de kělè.', vi: 'Phục vụ ơi, cho tôi một ly coca “không đá”.', word: { zh: '服务员', py: 'fúwùyuán', vi: 'nhân viên phục vụ' } },
+          { sp: '💁 Phục vụ', zh: '好的！那我给您加两块“温热”的冰？', py: 'Hǎo de! Nà wǒ gěi nín jiā liǎng kuài “wēnrè” de bīng?', vi: 'Vâng! Vậy em cho anh thêm 2 viên đá “ấm” nhé?', word: { zh: '温热', py: 'wēnrè', vi: 'ấm nóng' } },
+          { sp: '👦 Minh', zh: '……哈哈，那冰块不就变成水了吗！', py: '……Hāhā, nà bīngkuài bú jiù biànchéng shuǐ le ma!', vi: '…Haha, thế đá chẳng phải biến thành nước rồi sao!', word: { zh: '变成', py: 'biànchéng', vi: 'biến thành' } }
+        ]
+      },
+      {
+        id: 'c2', type: 'cartoon', badge: '🧸 Hoạt hình', title: 'Mặc cả siêu đỉnh ở chợ',
+        ytQuery: '中文 动画 买东西 砍价',
+        lines: [
+          { sp: '👩 Lan', zh: '老板，这个杯子卖五十块太贵了！', py: 'Lǎobǎn, zhège bēizi mài wǔshí kuài tài guì le!', vi: 'Ông chủ, cái cốc này bán 50 tệ đắt quá!', word: { zh: '太贵了', py: 'tài guì le', vi: 'đắt quá rồi' } },
+          { sp: '🧔 Chủ quán', zh: '美女，这是进口的，最低四十五！', py: 'Měinǚ, zhè shì jìnkǒu de, zuìdī sìshíwǔ!', vi: 'Người đẹp ơi, đây là hàng nhập khẩu, thấp nhất 45 tệ!', word: { zh: '进口', py: 'jìnkǒu', vi: 'nhập khẩu' } },
+          { sp: '👩 Lan', zh: '那我买两个，你送我三个行不行？', py: 'Nà wǒ mǎi liǎng gè, nǐ sòng wǒ sān gè xíng bu xíng?', vi: 'Vậy em mua 2 cái, anh tặng em 3 cái được không?', word: { zh: '行不行', py: 'xíng bu xíng', vi: 'được không' } }
+        ]
+      },
+      {
+        id: 'm1', type: 'movie', badge: '🍿 Phim ngắn', title: 'Cuộc gặp gỡ ở quán cà phê',
+        ytQuery: '中文 短剧 咖啡店 对话 字幕',
+        lines: [
+          { zh: '好久不见，你最近过得怎么样？', py: 'Hǎojiǔ bújiàn, nǐ zuìjìn guò de zěnmeyàng?', vi: 'Lâu rồi không gặp, dạo này bạn sống thế nào?', word: { zh: '好久不见', py: 'hǎojiǔ bújiàn', vi: 'lâu rồi không gặp' } },
+          { zh: '挺好的，就是工作有点忙。你呢？', py: 'Tǐng hǎo de, jiùshì gōngzuò yǒudiǎn máng. Nǐ ne?', vi: 'Cũng ổn lắm, chỉ là công việc hơi bận thôi. Còn bạn?', word: { zh: '挺好的', py: 'tǐng hǎo de', vi: 'khá tốt / ổn lắm' } },
+        ]
+      },
+      {
+        id: 't1', type: 'ted', badge: '🎤 TED Talk', title: 'Sức mạnh của sự kiên trì mỗi ngày',
+        ytQuery: 'TEDx 中文 演讲 坚持 习惯',
+        lines: [
+          { zh: '每天进步百分之一，一年后你会变得非常强大。', py: 'Měitiān jìnbù bǎifēn zhī yī, yìnián hòu nǐ huì biànde fēicháng qiángdà.', vi: 'Mỗi ngày tiến bộ 1%, sau một năm bạn sẽ trở nên vô cùng mạnh mẽ.', word: { zh: '进步', py: 'jìnbù', vi: 'tiến bộ' } },
+          { zh: '真正的改变不是突然发生的，而是习惯的积累。', py: 'Zhēnzhèng de gǎibiàn bú shì tūrán fāshēng de, érshì xíguàn de jīlěi.', vi: 'Sự thay đổi thực sự không xảy ra đột ngột, mà là sự tích lũy của thói quen.', word: { zh: '习惯', py: 'xíguàn', vi: 'thói quen' } },
+        ]
+      }
     ];
-
-    const TED_ITEMS = [
-      { id: 't1', type: 'ted', badge: 'TED Talk', title: 'Sức mạnh của sự kiên trì mỗi ngày', lines: [
-        { zh: '每天进步百分之一，一年后你会变得非常强大。', py: 'Měitiān jìnbù bǎifēn zhī yī, yìnián hòu nǐ huì biànde fēicháng qiángdà.', vi: 'Mỗi ngày tiến bộ 1%, sau một năm bạn sẽ trở nên vô cùng mạnh mẽ.', word: { zh: '进步', py: 'jìnbù', vi: 'tiến bộ' } },
-        { zh: '真正的改变不是突然发生的，而是习惯的积累。', py: 'Zhēnzhèng de gǎibiàn bú shì tūrán fāshēng de, érshì xíguàn de jīlěi.', vi: 'Sự thay đổi thực sự không xảy ra đột ngột, mà là sự tích lũy của thói quen.', word: { zh: '习惯', py: 'xíguàn', vi: 'thói quen' } },
-      ]},
-      { id: 'm1', type: 'movie', badge: 'Phim ngắn', title: 'Cuộc gặp gỡ tình cờ ở quán cà phê', lines: [
-        { zh: '好久不见，你最近过得怎么样？', py: 'Hǎojiǔ bújiàn, nǐ zuìjìn guò de zěnmeyàng?', vi: 'Lâu rồi không gặp, dạo này bạn sống thế nào?', word: { zh: '好久不见', py: 'hǎojiǔ bújiàn', vi: 'lâu rồi không gặp' } },
-        { zh: '挺好的，就是工作有点忙。你呢？', py: 'Tǐng hǎo de, jiùshì gōngzuò yǒudiǎn máng. Nǐ ne?', vi: 'Cũng ổn lắm, chỉ là công việc hơi bận thôi. Còn bạn?', word: { zh: '挺好的', py: 'tǐng hǎo de', vi: 'khá tốt / ổn lắm' } },
-      ]}
-    ];
-    let currentTed = TED_ITEMS[0];
+    let currentMedia = MEDIA_ITEMS[0];
 
     const INDUSTRIES = {
       finance: [
@@ -828,21 +889,52 @@
       document.getElementById('homeGoalBar').style.width = pct + '%';
       document.getElementById('homeCardsDue').textContent = state.learnedWords.length;
       document.getElementById('homeMins').textContent = Math.round(state.todayXP / 2) + 'p';
-      document.getElementById('tutorEngineBadge').textContent = state.engine === 'openai' && state.openaiKey ? 'Engine: OpenAI GPT-4o-mini' : 'Engine: Tích hợp sẵn';
+      const labels = {
+        demo: 'Engine: Tích hợp sẵn ⚙️',
+        gemini: `Gemini Free (${state.geminiModel}) ⚙️`,
+        groq: `Groq Free (${state.groqModel}) ⚙️`,
+        openrouter: `OpenRouter Free ⚙️`,
+        openai: 'OpenAI GPT-4o-mini ⚙️'
+      };
+      document.getElementById('tutorEngineBadge').textContent = labels[state.engine] || labels.demo;
     }
 
     function changeFontSize(delta) {
       state.fontScale = Math.max(0.85, Math.min(1.25, +(state.fontScale + delta).toFixed(2)));
       document.documentElement.style.setProperty('--app-scale', state.fontScale); saveState();
     }
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function openModal(id) {
+      if (id === 'settingsModal') {
+        document.getElementById('cfgEngine').value = state.engine;
+        document.getElementById('cfgGeminiModel').value = state.geminiModel;
+        document.getElementById('cfgGeminiKey').value = state.geminiKey;
+        document.getElementById('cfgGroqModel').value = state.groqModel;
+        document.getElementById('cfgGroqKey').value = state.groqKey;
+        document.getElementById('cfgORModel').value = state.orModel;
+        document.getElementById('cfgORKey').value = state.orKey;
+        document.getElementById('cfgOpenAIKey').value = state.openaiKey;
+        toggleProviderFields();
+      }
+      document.getElementById(id).classList.remove('hidden');
+    }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function toggleProviderFields() {
+      const e = document.getElementById('cfgEngine').value;
+      document.getElementById('boxGemini').classList.toggle('hidden', e !== 'gemini');
+      document.getElementById('boxGroq').classList.toggle('hidden', e !== 'groq');
+      document.getElementById('boxOpenRouter').classList.toggle('hidden', e !== 'openrouter');
+      document.getElementById('boxOpenAI').classList.toggle('hidden', e !== 'openai');
+    }
     function saveSettings() {
       state.engine = document.getElementById('cfgEngine').value;
+      state.geminiModel = document.getElementById('cfgGeminiModel').value;
+      state.geminiKey = document.getElementById('cfgGeminiKey').value.trim();
+      state.groqModel = document.getElementById('cfgGroqModel').value.trim() || 'llama-4-scout-17b-16e-instruct';
+      state.groqKey = document.getElementById('cfgGroqKey').value.trim();
+      state.orModel = document.getElementById('cfgORModel').value.trim() || 'openrouter/free';
+      state.orKey = document.getElementById('cfgORKey').value.trim();
       state.openaiKey = document.getElementById('cfgOpenAIKey').value.trim();
-      state.azureKey = document.getElementById('cfgAzureKey').value.trim();
-      state.azureRegion = document.getElementById('cfgAzureRegion').value.trim();
-      saveState(); closeModal('settingsModal'); alert('Đã lưu cấu hình!');
+      saveState(); closeModal('settingsModal'); alert('Đã lưu cấu hình AI!');
     }
 
     function speakZh(text, rate = 0.9) {
@@ -871,19 +963,51 @@
     async function sendTutorMsg() {
       const input = document.getElementById('chatInput'); const text = input.value.trim(); if (!text) return;
       input.value = ''; appendChat('user', text); addXP(5);
-      if (state.engine === 'openai' && state.openaiKey) {
-        try {
+      const sysPrompt = `Bạn là gia sư tiếng Trung chuyên nghiệp (chủ đề: ${tutorTopic}). Hãy trả lời tự nhiên bằng tiếng Trung, kèm Pinyin và giải thích ngắn gọn bằng tiếng Việt.`;
+
+      try {
+        if (state.engine === 'gemini' && state.geminiKey) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${state.geminiModel}:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `${sysPrompt}\n\nNgười học: ${text}` }] }] })
+          });
+          const data = await res.json();
+          const out = data.candidates?.[0]?.content?.parts?.[0]?.text || data.error?.message || 'Không có phản hồi.';
+          appendChat('ai', out.replace(/\n/g, '<br/>')); return;
+        }
+        if (state.engine === 'groq' && state.groqKey) {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + state.groqKey },
+            body: JSON.stringify({ model: state.groqModel, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: text }] })
+          });
+          const data = await res.json();
+          appendChat('ai', (data.choices?.[0]?.message?.content || data.error?.message || 'Lỗi Groq API').replace(/\n/g, '<br/>')); return;
+        }
+        if (state.engine === 'openrouter' && state.orKey) {
+          const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + state.orKey },
+            body: JSON.stringify({ model: state.orModel, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: text }] })
+          });
+          const data = await res.json();
+          appendChat('ai', (data.choices?.[0]?.message?.content || data.error?.message || 'Lỗi OpenRouter API').replace(/\n/g, '<br/>')); return;
+        }
+        if (state.engine === 'openai' && state.openaiKey) {
           const res = await fetch('https://api.openai.com/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + state.openaiKey },
-            body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: `Gia sư tiếng Trung (${tutorTopic}). Trả lời kèm Pinyin và giải thích tiếng Việt.` }, { role: 'user', content: text }] })
+            body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: text }] })
           });
           const data = await res.json();
-          appendChat('ai', (data.choices?.[0]?.message?.content || 'Không có phản hồi.').replace(/\n/g, '<br/>'));
-          return;
-        } catch (e) {}
+          appendChat('ai', (data.choices?.[0]?.message?.content || 'Không có phản hồi.').replace(/\n/g, '<br/>')); return;
+        }
+      } catch (e) {
+        appendChat('ai', `⚠️ Không gọi được API (kiểm tra lại Key/mạng). Đang dùng phản hồi mẫu.`);
       }
-      appendChat('ai', `<div class="zh font-bold text-base">说得很好！</div><div class="text-xs text-coral mt-0.5">Shuō de hěn hǎo!</div><div class="text-xs text-muted mt-1">Bạn nói tốt lắm! (Chủ đề: ${tutorTopic})</div>`);
+      appendChat('ai', `<div class="zh font-bold text-base">说得很好！</div><div class="text-xs text-coral mt-0.5">Shuō de hěn hǎo!</div><div class="text-xs text-muted mt-1">Bạn nói tốt lắm! (Chủ đề: ${tutorTopic}). Bạn có thể vào ⚙️ Cài đặt để chọn Gemini/Groq/OpenRouter miễn phí.</div>`);
     }
 
     function renderPronounce() {
@@ -931,27 +1055,84 @@
       res.classList.remove('hidden'); addXP(12);
     }
 
-    function initCartoon() { document.getElementById('cartoonSelect').innerHTML = CARTOONS.map((c, i) => `<option value="${i}">${c.title}</option>`).join(''); renderCartoon(0); }
-    function renderCartoon(idx = document.getElementById('cartoonSelect').value) {
-      const c = CARTOONS[idx]; const showPy = document.getElementById('cShowPy').checked; const showVi = document.getElementById('cShowVi').checked;
-      document.getElementById('cartoonList').innerHTML = c.lines.map((l, i) => `<div id="cLine-${i}" class="p-4 rounded-2xl border border-borderWarm bg-white space-y-1 transition"><div class="text-xs font-bold text-muted">${l.sp}</div><div class="zh text-lg font-bold">${l.zh}</div>${showPy ? `<div class="text-xs text-coral">${l.py}</div>` : ''}${showVi ? `<div class="text-sm text-ink/80">${l.vi}</div>` : ''}<div class="pt-2 flex gap-2"><button onclick="speakZh('${l.zh}',0.9)" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-cream border border-borderWarm">🔊 Nghe</button><button onclick="jumpToShadowing('${l.zh}','${l.py}','${l.vi}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-jade">🎙️ Shadowing</button></div></div>`).join('');
+    // MEDIA & VIDEO (Gộp Hoạt hình + Phim + TED)
+    function filterMedia(type, btn) {
+      document.querySelectorAll('.media-filter').forEach(b => { b.classList.remove('bg-white', 'shadow-sm', 'text-ink'); b.classList.add('text-muted'); });
+      if (btn) { btn.classList.add('bg-white', 'shadow-sm', 'text-ink'); btn.classList.remove('text-muted'); }
+      const list = type === 'all' ? MEDIA_ITEMS : MEDIA_ITEMS.filter(x => x.type === type);
+      document.getElementById('mediaCards').innerHTML = list.map(it => `
+        <button onclick="selectMedia('${it.id}')" class="p-3.5 rounded-2xl border border-borderWarm bg-white hover:border-coral text-left transition">
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cream text-coral">${it.badge}</span>
+          <div class="font-bold text-sm mt-1.5">${it.title}</div>
+        </button>
+      `).join('');
     }
-    function playCartoonEpisode() {
-      const c = CARTOONS[document.getElementById('cartoonSelect').value]; let i = 0;
-      const next = () => { if (i >= c.lines.length) return; document.querySelectorAll('#cartoonList > div').forEach(el => el.classList.remove('active-line')); document.getElementById('cLine-' + i)?.classList.add('active-line'); const u = new SpeechSynthesisUtterance(c.lines[i].zh); u.lang = 'zh-CN'; u.rate = 0.9; u.onend = () => { i++; setTimeout(next, 350); }; speechSynthesis.speak(u); };
-      next(); addXP(10);
+    function selectMedia(id) {
+      currentMedia = MEDIA_ITEMS.find(x => x.id === id) || MEDIA_ITEMS[0];
+      document.getElementById('mediaBadge').textContent = currentMedia.badge;
+      document.getElementById('mediaTitle').textContent = currentMedia.title;
+      document.getElementById('mediaPlaceholderTitle').textContent = currentMedia.title;
+      document.getElementById('mediaYtSearchBtn').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(currentMedia.ytQuery)}`;
+      document.getElementById('mediaIframe').classList.add('hidden');
+      document.getElementById('mediaIframe').src = '';
+      document.getElementById('mediaLocalVideo').classList.add('hidden');
+      document.getElementById('mediaPlaceholder').classList.remove('hidden');
+      renderMediaLines();
     }
-
-    function filterTed(type) {
-      const list = type === 'all' ? TED_ITEMS : TED_ITEMS.filter(x => x.type === type);
-      document.getElementById('tedCards').innerHTML = list.map(it => `<button onclick="selectTed('${it.id}')" class="p-3.5 rounded-2xl border border-borderWarm bg-white hover:border-coral text-left transition"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cream text-coral">${it.badge}</span><div class="font-bold text-sm mt-1.5">${it.title}</div></button>`).join('');
+    function extractYouTubeId(url) {
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
     }
-    function selectTed(id) { currentTed = TED_ITEMS.find(x => x.id === id) || TED_ITEMS[0]; document.getElementById('tedBadge').textContent = currentTed.badge; document.getElementById('tedTitle').textContent = currentTed.title; renderTedLines(); }
-    function renderTedLines() {
-      const sZh = document.getElementById('tShowZh').checked, sPy = document.getElementById('tShowPy').checked, sVi = document.getElementById('tShowVi').checked;
-      document.getElementById('tedLines').innerHTML = currentTed.lines.map(l => `<div class="p-3.5 rounded-2xl bg-white border border-borderWarm space-y-1">${sZh ? `<div class="zh text-lg font-bold">${l.zh}</div>` : ''}${sPy ? `<div class="text-xs text-coral">${l.py}</div>` : ''}${sVi ? `<div class="text-sm text-muted">${l.vi}</div>` : ''}<div class="pt-2 flex flex-wrap gap-2"><button onclick="speakZh('${l.zh}', parseFloat(document.getElementById('tedSpeed').value))" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-cream border border-borderWarm">🔊 Nghe</button><button onclick="saveWordToSRS('${l.word.zh}','${l.word.py}','${l.word.vi}','${l.zh}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">+ Lưu "${l.word.zh}"</button><button onclick="jumpToShadowing('${l.zh}','${l.py}','${l.vi}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-jade">🎙️ Shadowing</button></div></div>`).join('');
+    function loadCustomYouTube() {
+      const url = document.getElementById('customYtUrl').value.trim();
+      const vid = extractYouTubeId(url);
+      if (!vid) return alert('Link YouTube chưa hợp lệ (hãy dán link dạng youtube.com/watch?v=... hoặc youtu.be/...).');
+      const iframe = document.getElementById('mediaIframe');
+      iframe.src = `https://www.youtube.com/embed/${vid}?rel=0`;
+      iframe.classList.remove('hidden');
+      document.getElementById('mediaLocalVideo').classList.add('hidden');
+      document.getElementById('mediaPlaceholder').classList.add('hidden');
+      document.getElementById('mediaBadge').textContent = '📺 YouTube';
+      document.getElementById('mediaTitle').textContent = 'Video YouTube của bạn';
+      addXP(5);
     }
-    function playTedAll() { const spd = parseFloat(document.getElementById('tedSpeed').value); let i = 0; const go = () => { if (i >= currentTed.lines.length) return; const u = new SpeechSynthesisUtterance(currentTed.lines[i].zh); u.lang = 'zh-CN'; u.rate = spd; u.onend = () => { i++; setTimeout(go, 300); }; speechSynthesis.speak(u); }; go(); addXP(15); }
+    function loadLocalMediaVideo(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const vid = document.getElementById('mediaLocalVideo');
+      vid.src = URL.createObjectURL(f);
+      vid.classList.remove('hidden');
+      document.getElementById('mediaIframe').classList.add('hidden');
+      document.getElementById('mediaIframe').src = '';
+      document.getElementById('mediaPlaceholder').classList.add('hidden');
+      document.getElementById('mediaBadge').textContent = '📂 Video từ máy';
+      document.getElementById('mediaTitle').textContent = f.name;
+    }
+    function renderMediaLines() {
+      const sZh = document.getElementById('mShowZh').checked, sPy = document.getElementById('mShowPy').checked, sVi = document.getElementById('mShowVi').checked;
+      document.getElementById('mediaLines').innerHTML = currentMedia.lines.map((l, i) => `
+        <div id="mLine-${i}" class="p-3.5 rounded-2xl bg-white border border-borderWarm space-y-1 transition">
+          ${l.sp ? `<div class="text-xs font-bold text-muted">${l.sp}</div>` : ''}
+          ${sZh ? `<div class="zh text-lg font-bold">${l.zh}</div>` : ''}
+          ${sPy ? `<div class="text-xs text-coral">${l.py}</div>` : ''}
+          ${sVi ? `<div class="text-sm text-muted">${l.vi}</div>` : ''}
+          <div class="pt-2 flex flex-wrap gap-2">
+            <button onclick="speakZh('${l.zh}', parseFloat(document.getElementById('mediaSpeed').value))" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-cream border border-borderWarm">🔊 Nghe</button>
+            ${l.word ? `<button onclick="saveWordToSRS('${l.word.zh}','${l.word.py}','${l.word.vi}','${l.zh}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">+ Lưu "${l.word.zh}"</button>` : ''}
+            <button onclick="jumpToShadowing('${l.zh}','${l.py}','${l.vi}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-jade">🎙️ Shadowing</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function playMediaTranscriptAll() {
+      const spd = parseFloat(document.getElementById('mediaSpeed').value); let i = 0;
+      const go = () => {
+        if (i >= currentMedia.lines.length) return;
+        document.querySelectorAll('#mediaLines > div').forEach(el => el.classList.remove('active-line'));
+        document.getElementById('mLine-' + i)?.classList.add('active-line');
+        const u = new SpeechSynthesisUtterance(currentMedia.lines[i].zh); u.lang = 'zh-CN'; u.rate = spd;
+        u.onend = () => { i++; setTimeout(go, 300); }; speechSynthesis.speak(u);
+      }; go(); addXP(10);
+    }
 
     let viToZh = true;
     function swapTranslateDir() { viToZh = !viToZh; document.getElementById('btnTransDir').textContent = viToZh ? 'Việt → Trung ⇄' : 'Trung → Việt ⇄'; }
@@ -985,7 +1166,7 @@
     function generateRoadmap() {
       const goal = document.getElementById('rmGoal').value, mins = +document.getElementById('rmMins').value, days = +document.getElementById('rmDays').value;
       state.roadmapGoal = goal; state.roadmapMins = mins;
-      const tasks = ['Từ vựng SRS', 'Nghe & Dịch lại', 'Chat Gia sư AI', 'Phát âm', 'Phim & TED', 'Hoạt hình hài', 'Kiểm tra'];
+      const tasks = ['Từ vựng SRS', 'Nghe & Dịch lại', 'Chat Gia sư AI', 'Phát âm', 'Media & Video', 'Kiểm tra'];
       state.roadmap = Array.from({ length: days }, (_, i) => ({ day: `Ngày ${i + 1}`, task: `${tasks[i % tasks.length]} (${mins} phút) – ${goal}`, done: false }));
       saveState(); renderRoadmap();
     }
@@ -1011,8 +1192,8 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.style.setProperty('--app-scale', state.fontScale || 1);
-      initNav(); updateHeader(); renderPronounce(); initListen(); initCartoon(); filterTed('all'); selectTed('t1'); renderIndustry('finance'); renderSRS(); renderRoadmap();
-      appendChat('ai', '你好！我是你的中文AI老师。Bạn muốn luyện giao tiếp, sửa ngữ pháp hay hỏi từ vựng chuyên ngành nào?');
+      initNav(); updateHeader(); renderPronounce(); initListen(); filterMedia('all'); selectMedia('c1'); renderIndustry('finance'); renderSRS(); renderRoadmap();
+      appendChat('ai', '你好！我是你的中文AI老师。Vào ⚙️ Cài đặt để chọn Gemini, Groq hoặc OpenRouter miễn phí nhé!');
       document.querySelectorAll('.rem-day').forEach(b => b.onclick = () => { b.classList.toggle('bg-jade'); b.classList.toggle('text-white'); b.classList.toggle('bg-stone-100'); b.classList.toggle('text-muted'); });
     });
   </script>
